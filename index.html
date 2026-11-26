@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#11141a">
+    <meta name="description" content="Kofu, développeur indépendant et cofondateur de Varelia.">
+    <title>Kofu — Identity card</title>
+    <link rel="icon" href="assets/kofu.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="play" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="pause" viewBox="0 0 24 24">
+            <path d="M9 5v14M15 5v14" stroke-width="3" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+            <path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" />
+        </symbol>
+        <symbol id="muted" viewBox="0 0 24 24">
+            <path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6" />
+        </symbol>
+        <symbol id="globe" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3a16 16 0 0 1 0 18 16 16 0 0 1 0-18z" />
+        </symbol>
+        <symbol id="code" viewBox="0 0 24 24">
+            <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" />
+        </symbol>
+        <symbol id="link" viewBox="0 0 24 24">
+            <path
+                d="M10 13a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-6-6l-1.5 1.5M14 11a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 6 6l1.5-1.5" />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6" />
+        </symbol>
+    </svg>
+    <video class="background" autoplay loop muted playsinline poster="assets/poster.jpg" aria-hidden="true">
+        <source src="assets/background.mp4" type="video/mp4">
+    </video>
+    <div class="shade" aria-hidden="true"></div>
+
+    <button class="enter" id="enter" type="button" hidden>
+        <span class="enter-text">clique pour entrer<span class="dots">...</span></span>
+        <span class="enter-hint">le son sera activé</span>
+    </button>
+
+    <main class="page" id="page">
+        <section class="card" aria-label="Profil de Kofu">
+            <div class="profile">
+                <img class="avatar" src="assets/kofu.png" alt="Photo de profil de Kofu" width="108" height="108">
+                <h1>Kofu</h1>
+                <p class="handle">@kofudev <span class="separator">·</span> <span>Développeur indépendant</span></p>
+            </div>
+            <div class="bio">
+                <p>Je développe depuis 5 ans, par passion et par curiosité.</p>
+                <p>J'aime comprendre comment les choses fonctionnent et créer mes propres projets. Cofondateur de <a
+                        href="https://varelia.fr" target="_blank" rel="noopener noreferrer">Varelia</a>.</p>
+            </div>
+            <div class="socials" aria-label="Mes liens">
+                <a class="social" href="https://github.com/kofudev" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub" data-tooltip="GitHub">
+                    <img src="assets/github.svg" alt="" width="25" height="25">
+                </a>
+                <a class="social" href="https://varelia.fr" target="_blank" rel="noopener noreferrer"
+                    aria-label="Varelia" data-tooltip="Varelia">
+                    <svg>
+                        <use href="#globe" />
+                    </svg>
+                </a>
+                <button class="social" id="share" type="button" aria-label="Copier le lien du profil"
+                    data-tooltip="Copier le lien">
+                    <svg>
+                        <use href="#link" />
+                    </svg>
+                </button>
+            </div>
+            <div class="card-footer"><svg>
+                    <use href="#code" />
+                </svg><span>toujours en train de créer.</span></div>
+        </section>
+
+        <section class="music-player" aria-label="Lecteur audio">
+            <button id="play-btn" class="play-btn" type="button" aria-label="Lire la musique"><svg>
+                    <use href="#play" />
+                </svg></button>
+            <div class="music-content">
+                <div class="music-heading">
+                    <div class="music-info"><strong>Été avec toi</strong><small>Adèle Castillon</small></div>
+                    <span class="music-status" id="music-status" aria-live="polite">En pause</span>
+                    <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="timeline">
+                    <span id="current-time">0:00</span>
+                    <input id="progress" type="range" min="0" max="1" step="0.1" value="0"
+                        aria-label="Position de lecture" disabled>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="volume-control" id="volume-control">
+        <button id="mute-btn" type="button" aria-label="Couper le son" aria-pressed="false"><svg>
+                <use href="#sound" />
+            </svg></button>
+        <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+    <audio id="music" src="assets/music.mp3" preload="metadata"></audio>
+</body>
+
+</html>

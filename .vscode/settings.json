@@ -1,0 +1,23 @@
+{
+    "workbench.colorCustomizations": {
+        "editor.background": "#050818",
+        "sideBar.background": "#080E20",
+        "activityBar.background": "#050818",
+        "panel.background": "#080E20",
+        "terminal.background": "#050818",
+        "statusBar.background": "#120020",
+        "editorCursor.foreground": "#FF2D9A",
+        "focusBorder": "#BFE6FF",
+        "tab.activeBorderTop": "#FF2D9A35",
+        "statusBar.foreground": "#FF6EC7",
+        "statusBar.noFolderBackground": "#050818",
+        "editor.lineHighlightBorder": "#FF2D9A25",
+        "tab.activeBorder": "#FF2D9A35",
+        "tab.activeBackground": "#1A0028",
+        "tab.activeForeground": "#FF6EC7",
+        "editorIndentGuide.activeBackground1": "#FF2D9A35",
+        "editor.selectionBackground": "#FF2D9A28",
+        "editorBracketHighlight.foreground1": "#FF2D9A",
+        "editorBracketHighlight.foreground2": "#FF6EC7"
+    }
+}
