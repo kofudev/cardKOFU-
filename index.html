@@ -7,9 +7,10 @@
     <meta name="theme-color" content="#11141a">
     <meta name="description" content="Kofu, développeur indépendant et cofondateur de Varelia.">
     <title>Kofu — Identity card</title>
-    <link rel="icon" href="assets/kofu.png">
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="stylesheet" href="style.css?v=9">
+    <script src="/analytics-client.js?v=9" defer></script>
+    <script src="script.js?v=9" defer></script>
 </head>
 
 <body>
@@ -44,6 +45,7 @@
     <video class="background" autoplay loop muted playsinline poster="assets/poster.jpg" aria-hidden="true">
         <source src="assets/background.mp4" type="video/mp4">
     </video>
+    <img class="background background-image" alt="" hidden>
     <div class="shade" aria-hidden="true"></div>
 
     <button class="enter" id="enter" type="button" hidden>
@@ -87,15 +89,21 @@
         </section>
 
         <section class="music-player" aria-label="Lecteur audio">
+            <img id="cover" class="track-cover" alt="Pochette" hidden>
             <button id="play-btn" class="play-btn" type="button" aria-label="Lire la musique"><svg>
                     <use href="#play" />
                 </svg></button>
             <div class="music-content">
                 <div class="music-heading">
                     <div class="music-info"><strong>Été avec toi</strong><small>Adèle Castillon</small></div>
+                    <a id="spotify-source" class="spotify-source" target="_blank" rel="noopener noreferrer"
+                        aria-label="Voir le titre sur Spotify" hidden>Spotify ↗</a>
                     <span class="music-status" id="music-status" aria-live="polite">En pause</span>
                     <div class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                 </div>
+                <div class="track-actions"><button id="prev" aria-label="Précédent">⏮</button><button id="next"
+                        aria-label="Suivant">⏭</button><button id="queue-toggle" aria-label="Playlist"
+                        aria-expanded="false">☰</button></div>
                 <div class="timeline">
                     <span id="current-time">0:00</span>
                     <input id="progress" type="range" min="0" max="1" step="0.1" value="0"
@@ -104,6 +112,7 @@
                 </div>
             </div>
         </section>
+        <section id="queue" class="queue" hidden></section>
     </main>
 
     <div class="volume-control" id="volume-control">
@@ -113,7 +122,7 @@
         <input id="volume" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
     </div>
     <p class="toast" id="toast" role="status"></p>
-    <audio id="music" src="assets/music.mp3" preload="metadata"></audio>
+    <audio id="music" preload="metadata"></audio>
 </body>
 
 </html>
